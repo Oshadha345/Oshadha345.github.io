@@ -173,6 +173,7 @@ export const news = [
   { date: "2026-12", text: "Preprint on arXiv: ORBIT-Mamba, objective-specific temporal representations for remote-sensing change detection. Under review at IEEE TGRS.", href: "/publications#arxiv26-orbit-mamba" },
   { date: "2026-12", text: "Qualified for the ICPC Asia West Regional Championship with 5th place at the ICPC Sri Lanka 2026/27 onsite regional.", href: "/gallery#icpc-sri-lanka-2026" },
   { date: "2026-11", text: "3rd place at SLIITXtreme 5.0 with Team Nocturnals.", href: "/gallery#sliitxtreme-5" },
+  { date: "2026-11", text: "Launched the OptiLink website: a two-way infrared bedside communicator for Sinhala, Tamil, and English.", href: "/projects/optilink" },
   { date: "2026-10", text: "IGARSS 2026 paper published on IEEE Xplore: a controlled benchmark of visual state-space backbones.", href: "/publications#igarss26-vssm-benchmark" }, // month from the Crossref DOI record (21 Oct 2026)
   { date: "2026-10", text: "Preprint on arXiv: ChangeT³, evaluating vision test-time training for remote-sensing change detection.", href: "/publications#arxiv26-changet3" },
   { date: "2026-09", text: "Two MERCon 2026 papers published on IEEE Xplore: MambaRefine-CD and the solar-irradiance visual-backbone benchmark.", href: "/publications" },
@@ -246,6 +247,20 @@ const researchProjectList = [
 export const researchProjects = researchProjectList;
 
 export const engineeringProjects = [
+  { id: 24, slug: "optilink", title: "OptiLink", period: "2026", category: "Embedded systems", description: "A two-way infrared bedside communicator that lets a doctor and a patient each read Sinhala, Tamil, or English, with no network.", details: "OptiLink is a pair of identical hand-held units, a Doctor Station and a Bed Unit, for wards where distance, language, or a weak network gets in the way. The units send a short phrase number over a 38 kHz infrared link, and each one shows that phrase in its own language. I built it with Movindu Dissanayake and Thaariq Firdous for EE356 Electronic Product Design and Manufacture at the University of Peradeniya. It is a student prototype, not a certified medical device.", tags: ["ATmega328P", "Infrared", "PCB design", "3D-printed enclosure", "Healthcare"], links: [["Website", "https://oshadha345.github.io/optilink/"], ["Website source", "https://github.com/Oshadha345/optilink"]], album: "optilink",
+    highlights: [
+      ["How it works", [
+        "One Doctor Station serves up to 14 Bed Units; firmware sets the role, so the hardware is identical.",
+        "Every message is acknowledged, with up to 3 retries, so the sender sees Delivered or NOT delivered.",
+        "Each frame carries a 12-bit phrase ID and a CRC-8 check over a 2400-baud, Manchester-coded link.",
+        "Sinhala and Tamil phrases are stored as pre-drawn images in EEPROM and shown on a 1.3-inch OLED.",
+      ]],
+      ["Hardware", [
+        "ATmega328P controller, with the firmware kept inside 32 KB.",
+        "Single-sided PCB (Rev 1.7, 103.3 × 70.1 mm) designed in KiCad.",
+        "Screwless PLA+ enclosure, 162 × 95 × 36 mm, powered by a 9 V NiMH battery.",
+      ]],
+    ] },
   { id: 4, slug: "omni-wheel-robot", title: "Omni-Wheel Autonomous Robot", period: "EngEx 2025", category: "Robotics", description: "ROS, Jetson AGX Xavier, LiDAR/Kalman fusion, SLAM, and PID. Exhibited at EngEx 2025.", details: "An omni-directional autonomous robot developed for EngEx 2025, integrating perception, localization, path planning, and closed-loop motion control.", tags: ["ROS", "Jetson", "SLAM", "Control"], links: [], video: { src: "/media/projects/omni-wheel-robot/demo.mp4", poster: "/media/projects/omni-wheel-robot/demo-poster.webp" }, album: "engex-2025" },
   { id: 17, slug: "symon-says", title: "Symon Says", period: "EngEx 2025", category: "Embedded DSP", description: "A sound-controlled memory game using MATLAB and ESP32. Exhibited at EngEx 2025.", details: "A real-time sound-classification game that recognizes snap, clap, and knock inputs and maps them to LED sequences on an ESP32-based device.", tags: ["MATLAB", "ESP32", "Signal processing"], links: [["Code", "https://github.com/kaweesha2002/SVAIS"], ["Site", "https://sites.google.com/view/symon-says/home"]] },
   { id: 21, slug: "contxt-box", title: "ConTXT BOX", category: "Developer systems", description: "A local-first MCP context layer for coding agents.", details: "An active system for lazy workspace indexing, retrieval, and on-demand context extraction for coding agents.", tags: ["MCP", "Retrieval", "Local-first"], links: [["Code", "https://github.com/Oshadha345/contxt-box"]] },

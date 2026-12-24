@@ -45,6 +45,22 @@ Decisions: **Place** (copied + optimized into `public/media/`), **Keep**, **Repl
 | ICPC 26-27/DSC_8542.jpg | Place | media/gallery/icpc-sri-lanka-2026/07-fourth-and-fifth-place | Album photo 7 |
 | ICPC 26-27/certificate.jpg | Place | media/evidence/icpc-sri-lanka-2026-certificate.webp | About → Honors chip + archive; album "Certificate →" |
 
+### OptiLink (album `optilink`, research; from the OptiLink website repository, added December 2026)
+
+| Source | Decision | Published as | Used in |
+| --- | --- | --- | --- |
+| OptiLink website photo | Place | media/gallery/optilink/01-pair | Album photo 1 |
+| OptiLink website photo | Place | media/gallery/optilink/02-in-hand | Album photo 2 |
+| OptiLink website photo | Place | media/gallery/optilink/03-inside | Album photo 3 |
+| OptiLink website photo | Place | media/gallery/optilink/04-battery-bay | Album photo 4 |
+| OptiLink website photo | Place | media/gallery/optilink/05-back | Album photo 5 |
+| OptiLink website photo | Place | media/gallery/optilink/06-front | Album photo 6 |
+| OptiLink website photo | Place | media/gallery/optilink/07-box | Album photo 7 |
+| OptiLink website photo | Place | media/projects/optilink/cover.webp | Project card and page |
+| OptiLink website figure | Place | media/projects/optilink/fig-1-exploded.webp | Project page figure |
+| OptiLink website figure | Place | media/projects/optilink/fig-2-dimensions.webp | Project page figure |
+| OptiLink website figure | Place | media/projects/optilink/fig-3-pcb.webp | Project page figure |
+
 ### Slittxtreme 5.0/ (album `sliitxtreme-5`, competition; added December 2026)
 | Source | Decision | Destination | Placement |
 |---|---|---|---|
