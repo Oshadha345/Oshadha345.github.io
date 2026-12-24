@@ -16,4 +16,4 @@ The build copies it to `docs/cv/oshadha-samarakoon-cv.pdf`, which is the file se
 
 The current source copy supplied for this version is:
 
-`new_items/CV/CV.pdf`
+`cv_template/long cv/cv_long_style1.tex` (compile with pdfLaTeX, then copy the PDF over the file above)

@@ -43,6 +43,12 @@ export default function ProjectDetail() {
             {cover && <FigureCard src={cover} alt={`${project.title} cover image`} eager />}
             <p className="detail-text">{project.details || project.description}</p>
             {project.video && <Video video={project.video} title={project.title} />}
+            {project.highlights?.map(([heading, items]) => (
+              <section key={heading} className="detail-highlights">
+                <h2 className="kicker">{heading}</h2>
+                <ul className="link-list">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </section>
+            ))}
             {figures.length > 0 && (
               <section className="figure-gallery" aria-label="Figures">
                 {figures.map((src, i) => <FigureCard key={src} src={src} alt={gallery[i].alt} gallery={gallery} index={i} />)}

@@ -7,6 +7,7 @@ import { albumEvidence } from "../../data/site";
 const MIN_ASPECT = 0.62;
 const MAX_ASPECT = 2.2;
 const SHORT_ROW = 1.4;
+const LARGE_SCALE = 1.25; // albums with `large: true` get taller rows, so fewer photos share each one
 
 const targetHeight = (width) => (width >= 900 ? 250 : width >= 600 ? 200 : 150);
 const textAspect = (width) => (width >= 900 ? 1.5 : 1.25);
@@ -79,10 +80,10 @@ function settleShortRows(rows, target) {
   return rows;
 }
 
-function buildLayout(photos, width, recipe) {
-  const target = targetHeight(width);
+function buildLayout(photos, width, recipe, scale = 1) {
+  const target = targetHeight(width) * scale;
   const text = { kind: "text", a: textAspect(width) };
-  if (width < 600) return { rows: settleShortRows(justify(photos, width, target), target), textPlacement: "top" };
+  if (width < (scale > 1 ? 900 : 600)) return { rows: settleShortRows(justify(photos, width, target), target), textPlacement: "top" };
   if (recipe === 3) {
     const rows = justify(photos, width, target);
     if (rows.length === 1 && rows[0].h > target * SHORT_ROW) return { rows: settleShortRows(justify([...photos, text], width, target), target), textPlacement: "inline" };
@@ -143,7 +144,7 @@ export default function AlbumMosaic({ album, index = 0, headingId, headingLevel 
     const real = size ? size[0] / size[1] : 1.5;
     return { kind: "photo", photo, i, a: clamp(real), contain: real < MIN_ASPECT || real > MAX_ASPECT };
   });
-  const layout = width > 0 ? buildLayout(photos, width, recipe) : null;
+  const layout = width > 0 ? buildLayout(photos, width, recipe, album.large ? LARGE_SCALE : 1) : null;
   const align = recipe === 1 ? "right" : recipe === 3 ? "center" : "left";
 
   return (

@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
-import { Box, Check, CodeXml, Copy, FileDown, FileText, Globe, Images, Link2, Presentation, Quote, X } from "lucide-react";
+import { Box, Check, CodeXml, Copy, FileDown, FileText, Globe, Images, Link2, Play, Presentation, Quote, X } from "lucide-react";
 import Img from "./Img";
 import { useLightbox } from "./Lightbox";
 import { AreaLabel, Authors, RichText, SmartLink, StatusBadge } from "./SiteBlocks";
 import { publicationMedia } from "../../lib/media";
 import { albumsForPaper } from "../../data/gallery";
 
-const icons = { Paper: FileText, PDF: FileDown, Code: CodeXml, Models: Box, Project: Globe, DOI: Link2, Report: FileText, Site: Globe };
+const icons = { Paper: FileText, PDF: FileDown, Code: CodeXml, Models: Box, Project: Globe, DOI: Link2, Report: FileText, Site: Globe, Video: Play };
 
 function Pill({ href, label, icon: Icon, onClick }) {
   const content = <><Icon size={15} aria-hidden="true" />{label}</>;
@@ -92,6 +92,8 @@ export function PaperTile({ item, headingLevel = 3 }) {
         <Heading className="paper-title">{href ? <a href={href} target="_blank" rel="noreferrer"><RichText>{item.title}</RichText></a> : <RichText>{item.title}</RichText>}</Heading>
         <Authors authors={item.authors} />
         {item.tldr && <p className="tldr"><strong>TL;DR</strong> <RichText>{item.tldr}</RichText></p>}
+        {item.results && <ul className="paper-results" aria-label="Key results">{item.results.map((result) => <li key={result}>{result}</li>)}</ul>}
+        {item.note && <p className="paper-note">{item.note}</p>}
         {item.contribution && <p className="contribution">My contribution: {item.contribution}</p>}
         <PaperLinks item={item} />
       </div>
@@ -118,7 +120,7 @@ export function Manuscripts({ items }) {
   const hasEqual = items.some((item) => item.equalContribution);
   return (
     <div className="manuscripts">
-      <p className="section-note">High-level descriptions only; these manuscripts are unpublished.</p>
+      <p className="section-note">High-level descriptions only; this work is unpublished.</p>
       {items.map((item) => (
         <article className="manuscript" key={item.slug}>
           <div className="paper-meta"><StatusBadge status="in-preparation" /><AreaLabel area={item.area} /></div>

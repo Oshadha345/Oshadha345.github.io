@@ -12,10 +12,9 @@ This file lives at the repo root and is not deployed.
 | `profile.interests[].detail` (×3) | Home → Research interests | short parenthetical detail per area |
 | `profile.researchStatement` | Research page, top | 2–3 short paragraphs |
 | `profile.longBio` | About → Bio | falls back to `profile.bio` until filled |
-| `areas[].description` (×3) | Research page, per-area section | short description |
+| `areas[].description` (vision encoders) | Research page, per-area section | short description; the remote-sensing and solar ones were written from your December 2026 brief |
 | `areas[].subtitle` (×3) | Home tiles, Research | **taken from the text inside your area images**; confirm or replace |
-| `publications[].tldr` (×3) | Publications tiles | one sentence each |
-| ChangeT³ `featured` (`publications`, slug `arxiv26-changet3`) | Home → Selected papers | currently `false`; Home shows the first 3 featured papers, so setting it `true` means unfeaturing one of the others |
+| ChangeT³ `featured` (`publications`, slug `arxiv26-changet3`) | Home → Selected papers | currently `false`; Home shows the first 4 featured papers, so setting it `true` means unfeaturing one of the others |
 | ChangeT³ `contribution` | Publications tile ("My contribution: …") | set to your wording "Training, Experiment Design, Manuscript Writing"; confirm the final phrasing and capitalisation |
 | Image Encoders title + one-liner (`researchProjects`, id 19) | Home "Ongoing research", Projects | kept as-is; confirm, since your focus is now interpretability of vision encoders |
 
@@ -27,8 +26,8 @@ This file lives at the repo root and is not deployed.
 - MERCon papers on IEEE Xplore: Sep 2026 (you told me they were published on 21 Sep 2026).
 
 ## 3. Author-name checks (not changed; please check against the papers)
-- **MERCon solar benchmark**: site.js mixes full names and initials ("O. Samarakoon, **Dilshara Herath**, I. Ranmandala, **Dushan Herath**, R. Godaliyadda, …"). The CV writes both as "D. Herath".
-- **ORBIT-Mamba manuscript**: the CV writes "Dineth Perera, O. Samarakoon, Thaariq Firdous"; site.js uses "D. Perera, O. Samarakoon, T. Firdous". site.js was kept.
+- **MERCon solar benchmark**: author order corrected in December 2026 to match arXiv ("O. Samarakoon, **Dushan Herath**, I. Ranmandala, **Dilshara Herath**, R. Godaliyadda, …"). The two Heraths keep full first names to tell them apart. The CV writes both as "D. Herath".
+- **ORBIT-Mamba**: the site now follows the arXiv order (D. Perera, T. Firdous, O. Samarakoon, …).
 - **SolarMamba manuscript**: I added † (equal contribution) to O. Samarakoon and D. Herath because the CV states "First-listed author, equal contribution with D. Herath". Confirm.
 - `igarss 2026/info.md` and `mercon 2026/info.md` write your name as `*O. Samarakoon`. What does the asterisk mean (presenting or corresponding author)? It is not shown on the site.
 
@@ -40,7 +39,6 @@ This file lives at the repo root and is not deployed.
 4. **NIFS dates.** Your ID badge shows validity 01.11.2022–30.04.2023; site.js says Oct 2022–Mar 2023.
 5. **ORBIT-Mamba role.** The CV says you "lead architecture design, training, and experimental work for the ORBIT-Mamba and SolarMamba projects". site.js says ORBIT-Mamba is "Dineth Perera-led" and you are a co-author.
 6. **Education metrics.** About shows the two GPA lines from site.js. The first-year rank (41/457) was dropped per "only what my transcript states". Re-add it if it is on the transcript. (The CV lists only "CGPA 3.557".)
-7. **IGARSS status.** The CV says "Accepted", so the site shows ACCEPTED even though the conference has taken place. Switch to `published` once the IEEE Xplore DOI exists, then add the DOI link.
 
 ## 5. Gallery (`src/data/gallery.js`)
 - **Alt text** for every photo was written by me from what is visible. Please skim it.
@@ -64,11 +62,12 @@ This file lives at the repo root and is not deployed.
 ## 7. Missing assets
 - `teaser.png` (a real figure from each paper) for all three papers. Drop them in `public/media/publications/<slug>/teaser.png`, run `npm run build`, and they appear in the tile lightbox.
 - `poster.pdf` and `slides.pdf` for the three papers (the buttons appear automatically).
-- Project covers (3:2) for SolarMamba, ORBIT-Mamba, PatchFlow-PdM and Li-Fi File Sharing.
+- ORBIT-Mamba code and model-weight links (marked "coming soon" on the site).
+- Project covers (3:2) for SolarMamba, FlowMatch-PdM and Li-Fi File Sharing.
 - Writing covers: `public/media/writing/<slug>/cover.jpg`.
 - A portrait of at least 900×1125. The current source is 845×857 (cropped to 685×857).
-- Photos for ICPC, CodeArena, MoraXtreme 10.0, and the MARC lab.
-- **BibTeX**: the three `citation.bib` files were built only from facts in site.js and info.md (title, authors, venue, year, arXiv id, DOI). Replace them with the official IEEE Xplore exports when you can; IGARSS has no DOI yet.
+- Photos for ICPC 2025/26, CodeArena, MoraXtreme 10.0, and the MARC lab.
+- **BibTeX**: the three `citation.bib` files were built only from facts in site.js and info.md (title, authors, venue, year, arXiv id, DOI). Replace them with the official IEEE Xplore exports when you can.
 - **Omni-Wheel video**: 17 MB, loads only on click. Compress it when you have ffmpeg:
   `ffmpeg -i demo.mp4 -vf scale=-2:960 -c:v libx264 -crf 28 -an demo-small.mp4`
 

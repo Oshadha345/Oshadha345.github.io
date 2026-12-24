@@ -12,7 +12,7 @@ function AwardList({ items }) {
       {items.map((item) => (
         <li key={`${item.year}-${item.title}`}>
           <span className="award-year">{item.year}</span>
-          <div><strong>{item.title}</strong><span>{item.result}</span><EvidenceChips evidence={item.evidence} title={item.title} /></div>
+          <div><strong>{item.title}</strong><span>{item.result}</span>{item.detail && <span className="award-detail">{item.detail}</span>}<EvidenceChips evidence={item.evidence} title={item.title} /></div>
         </li>
       ))}
     </ul>

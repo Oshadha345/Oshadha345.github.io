@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Camera, FileText, Image as ImageIcon } from "lucide-react";
+import { Camera, ExternalLink, FileText, Image as ImageIcon } from "lucide-react";
 import Img from "./Img";
 import { useLightbox } from "./Lightbox";
 import { mediaSize } from "../../lib/media";
@@ -23,6 +23,9 @@ export function EvidenceChips({ evidence = [], title }) {
       {items.map((item) => {
         if (item.type === "photos") {
           return <Link key={item.album} className="pill small" to={`/gallery#${item.album}`}><Camera size={14} aria-hidden="true" />Photos</Link>;
+        }
+        if (item.type === "link") {
+          return <a key={item.href} className="pill small" href={item.href} target="_blank" rel="noreferrer"><ExternalLink size={14} aria-hidden="true" />{item.label}</a>;
         }
         if (isPdf(item)) {
           return <a key={item.file} className="pill small" href={item.file} target="_blank" rel="noreferrer"><FileText size={14} aria-hidden="true" />{item.label}</a>;

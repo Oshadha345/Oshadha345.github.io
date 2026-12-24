@@ -70,8 +70,8 @@ function Intro() {
 }
 
 export default function Home() {
-  const featured = publications.filter((item) => item.featured).slice(0, 3);
-  const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  const featured = publications.filter((item) => item.featured).slice(0, 4);
+  const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   const ongoing = researchProjects.filter((item) => item.current);
   return (
     <>
@@ -98,7 +98,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section number="02" title="Selected papers" subtitle="Peer-reviewed work from 2026." id="selected">
+        <Section number="02" title="Selected papers" subtitle="Published papers and preprints from 2026." id="selected">
           <div className="selected-grid">
             <div className="selected-papers">{featured.map((item) => <PaperRow key={item.slug} item={item} />)}</div>
             <aside className="updates" aria-labelledby="updates-title">

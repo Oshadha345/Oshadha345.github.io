@@ -39,14 +39,14 @@ export const areas = [
     id: "remote-sensing",
     name: "Remote Sensing",
     subtitle: "Efficient state-space vision for Earth observation", // from new_items/areas/remote-sensing.png; TODO(content): confirm
-    description: null, // TODO(content): short description for the Research page
+    description: "Three connected studies. The IGARSS 2026 benchmark exposed weak domain generalization and boundary delineation in visual state-space models. MambaRefine-CD responds with explicit region–boundary temporal refinement, and ORBIT-Mamba extends it with objective-specific temporal representations and training-only boundary supervision.",
     image: "/media/areas/remote-sensing.webp",
   },
   {
     id: "solar-forecasting",
     name: "Multimodal Solar Forecasting",
     subtitle: "Sky imagery meets weather time series", // from new_items/areas/solar-forecasting.png; TODO(content): confirm
-    description: null, // TODO(content)
+    description: "A parallel direction on multimodal learning for renewable energy: controlled comparisons of visual backbones that forecast solar irradiance from all-sky images and weather history, including where learned models fall behind simple persistence.",
     image: "/media/areas/solar-forecasting.webp",
   },
   {
@@ -61,6 +61,26 @@ export const areas = [
 export const getArea = (id) => areas.find((area) => area.id === id);
 
 export const publications = [
+  {
+    slug: "arxiv26-orbit-mamba",
+    year: 2026,
+    area: "remote-sensing",
+    status: "preprint",
+    featured: true,
+    venue: "arXiv preprint",
+    venueFull: "arXiv preprint arXiv:2612.32018, December 2026",
+    title: "ORBIT-Mamba: Objective-Specific Temporal Representations and Training-Only Boundary Supervision for Remote Sensing Change Detection",
+    authors: "D. Perera, T. Firdous, O. Samarakoon, R. Godaliyadda, V. Herath, P. Ekanayake",
+    tldr: "Builds separate temporal representations for region recognition and boundary localization on a shared state-space encoder, with a boundary branch that supervises training and is dropped at inference.",
+    results: [
+      "Highest image-averaged boundary F1 among the evaluated methods on four remote-sensing benchmarks.",
+      "85.14% object-level F1 on WHU-CD, with 40.9% lower mean absolute changed-area error than the best competing result.",
+      "No added inference overhead from the auxiliary boundary branch.",
+    ],
+    contribution: "Conceptualization, methodology, software, data curation, investigation, validation, formal analysis, writing (original draft, review & editing), and visualization.",
+    note: "Submitted to IEEE TGRS and under review. Code and model weights are coming soon.",
+    links: [["Paper", "https://arxiv.org/abs/2612.32018"], ["Project", "https://oshadha345.github.io/ORBIT-Mamba-page/"], ["Video", "/projects/orbit-mamba"]],
+  },
   {
     slug: "arxiv26-changet3",
     year: 2026,
@@ -83,15 +103,15 @@ export const publications = [
     slug: "igarss26-vssm-benchmark",
     year: 2026,
     area: "remote-sensing",
-    status: "accepted",
+    status: "published",
     featured: true,
     venue: "IEEE IGARSS 2026",
     venueFull: "2026 IEEE International Geoscience and Remote Sensing Symposium, Washington, D.C.",
     title: "A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation",
     authors: "N. Wasalathilaka, D. Perera, O. Samarakoon, B. Wijenayake, R. Godaliyadda, V. Herath, P. Ekanayake",
     contribution: "Main ideation, literature survey, implementation, and writing.",
-    tldr: null, // TODO(content): one-sentence TL;DR
-    links: [["Paper", "https://arxiv.org/abs/2604.18721"], ["Code", "https://github.com/Dineth14/Mamba-Segmentation"], ["Models", "https://huggingface.co/dineth18/Mamba-Segmentation"]],
+    tldr: "Benchmarks 14 visual encoders on LoveDA and ISPRS Potsdam under one protocol, covering model scaling, accuracy–efficiency trade-offs, asymmetric domain generalization and boundary delineation.",
+    links: [["Paper", "https://arxiv.org/abs/2604.18721"], ["DOI", "https://doi.org/10.1109/IGARSS60577.2026.11730911"], ["Code", "https://github.com/Dineth14/Mamba-Segmentation"], ["Project", "https://oshadha345.github.io/SSM-Bench-page/"], ["Models", "https://huggingface.co/dineth18/Mamba-Segmentation"]],
   },
   {
     slug: "mercon26-mambarefine-cd",
@@ -101,11 +121,15 @@ export const publications = [
     featured: true,
     venue: "MERCon 2026",
     venueFull: "Moratuwa Engineering Research Conference 2026 (MERCon 2026)",
-    title: "MambaRefine-CD: MambaVision with Region–Boundary Temporal Refinement",
+    title: "MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement",
     authors: "D. Perera, T. Firdous, O. Samarakoon, R. Godaliyadda, P. Ekanayake, V. Herath",
     contribution: "Pipeline design, experiment planning, and implementation.",
-    tldr: null, // TODO(content)
-    links: [["Paper", "https://arxiv.org/abs/2607.04403"], ["DOI", "https://doi.org/10.1109/MERCon71835.2026.11691356"], ["Code", "https://github.com/Dineth14/MambaRefine-CD"], ["Models", "https://huggingface.co/dineth18/MambaRefine-CD"]],
+    tldr: "A MambaVision-based binary change detector that separates region-aware and boundary-aware temporal representations and applies bounded residual refinement.",
+    results: [
+      "95.67% changed-class F1 on DSIFN-CD and 95.34% on WHU-CD.",
+      "Boundary F1 up 10.58 percentage points over the MambaVision-FPN baseline on DSIFN-CD.",
+    ],
+    links: [["Paper", "https://arxiv.org/abs/2607.04403"], ["DOI", "https://doi.org/10.1109/MERCon71835.2026.11691356"], ["Code", "https://github.com/Dineth14/MambaRefine-CD"], ["Project", "https://oshadha345.github.io/MambaRefine-page/"], ["Models", "https://huggingface.co/dineth18/MambaRefine-CD"]],
   },
   {
     slug: "mercon26-solar-benchmark",
@@ -116,9 +140,14 @@ export const publications = [
     venue: "MERCon 2026",
     venueFull: "Moratuwa Engineering Research Conference 2026 (MERCon 2026)",
     title: "A Controlled Visual-Backbone Benchmark for Multimodal Short-Term Solar Irradiance Forecasting",
-    authors: "O. Samarakoon, Dilshara Herath, I. Ranmandala, Dushan Herath, R. Godaliyadda, P. Ekanayake, V. Herath",
-    contribution: "Led the research end-to-end; co-authors supervised and refined the implementation.",
-    tldr: null, // TODO(content)
+    authors: "O. Samarakoon, Dushan Herath, I. Ranmandala, Dilshara Herath, R. Godaliyadda, P. Ekanayake, V. Herath",
+    contribution: "First author. Led the research end-to-end; co-authors supervised and refined the implementation.",
+    tldr: "Compares 18 visual encoders from five architecture families for 10-minute-ahead irradiance forecasting from all-sky images and weather history.",
+    results: [
+      "RMSE of 65.39 W/m² with VMamba-Small and 65.50 W/m² with Swin-Base on Folsom.",
+      "Smart persistence beat every learned model on the strict, low-data NREL test split.",
+      "38 trained checkpoints are publicly available.",
+    ],
     links: [["Paper", "https://arxiv.org/abs/2607.23633"], ["DOI", "https://doi.org/10.1109/MERCon71835.2026.11691562"], ["Code", "https://github.com/Oshadha345/irradiance_benchmark"], ["Project", "https://oshadha345.github.io/irradiance_benchmark/"], ["Models", "https://huggingface.co/OoshadhaSam/solar-irradiance-visual-backbone-benchmark"]],
   },
 ];
@@ -138,17 +167,13 @@ export const manuscripts = [
     venue: "Target: Applied Energy",
     links: [["Code", "https://github.com/Oshadha345/SolarMamba"]],
   },
-  {
-    slug: "orbit-mamba",
-    area: "remote-sensing",
-    title: "ORBIT-Mamba: A State-Space Architecture for Remote-Sensing Change Detection",
-    authors: "D. Perera, O. Samarakoon, T. Firdous, R. Godaliyadda, et al.",
-    venue: "Target: IEEE TGRS",
-    links: [],
-  },
 ];
 
 export const news = [
+  { date: "2026-12", text: "Preprint on arXiv: ORBIT-Mamba, objective-specific temporal representations for remote-sensing change detection. Under review at IEEE TGRS.", href: "/publications#arxiv26-orbit-mamba" },
+  { date: "2026-12", text: "Qualified for the ICPC Asia West Regional Championship with 5th place at the ICPC Sri Lanka 2026/27 onsite regional.", href: "/gallery#icpc-sri-lanka-2026" },
+  { date: "2026-11", text: "3rd place at SLIITXtreme 5.0 with Team Nocturnals.", href: "/gallery#sliitxtreme-5" },
+  { date: "2026-10", text: "IGARSS 2026 paper published on IEEE Xplore: a controlled benchmark of visual state-space backbones.", href: "/publications#igarss26-vssm-benchmark" }, // month from the Crossref DOI record (21 Oct 2026)
   { date: "2026-10", text: "Preprint on arXiv: ChangeT³, evaluating vision test-time training for remote-sensing change detection.", href: "/publications#arxiv26-changet3" },
   { date: "2026-09", text: "Two MERCon 2026 papers published on IEEE Xplore: MambaRefine-CD and the solar-irradiance visual-backbone benchmark.", href: "/publications" },
   { date: "2026-08", text: "Presented two papers at MERCon 2026, the Moratuwa Engineering Research Conference.", href: "/gallery#mercon-2026" }, // TODO(content): confirm wording
@@ -159,13 +184,14 @@ export const news = [
 ];
 
 export const experience = [
-  { period: "Aug 2025–present", title: "Undergraduate Researcher", place: "Multidisciplinary AI Research Centre (MARC), University of Peradeniya", supervisor: "Supervisor: Prof. Roshan Godaliyadda", description: "Visual state-space models, remote-sensing segmentation and change detection, and multimodal solar-irradiance forecasting. I lead architecture design, training, and experiments for SolarMamba, contribute to Dineth Perera-led ORBIT-Mamba as a co-author, and contributed to three accepted conference papers." },
+  { period: "Aug 2025–present", title: "Undergraduate Researcher", place: "Multidisciplinary AI Research Centre (MARC), University of Peradeniya", supervisor: "Supervisor: Prof. Roshan Godaliyadda", description: "Visual state-space models, remote-sensing segmentation and change detection, and multimodal solar-irradiance forecasting. I lead architecture design, training, and experiments for SolarMamba, contribute to Dineth Perera-led ORBIT-Mamba as a co-author, and have co-authored three published IEEE conference papers, one as first author, and two arXiv preprints." },
   { period: "Oct 2022–Mar 2023", title: "Volunteer Assistant Researcher", place: "National Institute of Fundamental Studies (NIFS)", supervisor: "Supervisor: Prof. G. R. A. Kumara", description: "Studied supercapacitor performance using activated carbon through device fabrication, analysis in Origin, and literature review.", album: "nifs-research-volunteer" },
 ];
 
 // Evidence sits next to the claim it proves. category drives the About archive grouping.
 const pdf = (slug, category, detail, { type = "certificate", label = "Certificate" } = {}) => ({ type, label, category, detail, slug, file: `/evidence/${slug}.pdf`, preview: `/media/evidence/${slug}.webp` });
 const image = (slug, type, label, category, detail) => ({ type, label, category, detail, slug, file: `/media/evidence/${slug}.webp`, preview: `/media/evidence/${slug}.webp` });
+const eventLink = (label, href) => ({ type: "link", label, href });
 const photos = (album) => ({ type: "photos", label: "Photos", album });
 
 export const education = {
@@ -193,12 +219,28 @@ export const education = {
 };
 
 const researchProjectList = [
-  { id: 23, slug: "orbit-mamba", title: "ORBIT-Mamba", period: "Mar 2026–present", category: "Remote sensing", area: "remote-sensing", current: true, status: "ongoing", description: "A Dineth Perera-led visual state-space project for remote-sensing change detection. I contribute as a co-author; the manuscript is in preparation for IEEE TGRS.", details: "An ongoing MARC research project led by Dineth Perera. I contribute to the remote-sensing change-detection work as a co-author. Public information is limited while the manuscript is in preparation.", tags: ["Remote sensing", "Change detection", "State-space models"], links: [] },
+  { id: 23, slug: "orbit-mamba", title: "ORBIT-Mamba", period: "Mar 2026–present", category: "Remote sensing", area: "remote-sensing", current: true, status: "ongoing", description: "A Dineth Perera-led visual state-space project for remote-sensing change detection. I contribute as a co-author; the arXiv preprint is under review at IEEE TGRS.", details: "ORBIT-Mamba is a binary change-detection framework from MARC, led by Dineth Perera, with me as a co-author. It builds separate temporal representations for region recognition and boundary localization on a shared visual state-space encoder. Training-only structural supervision improves the encoder, and the auxiliary boundary branch is not kept at inference. Code and model weights are coming soon.", tags: ["Remote sensing", "Change detection", "State-space models", "Boundary localization"], links: [["Paper", "https://arxiv.org/abs/2612.32018"], ["Project page", "https://oshadha345.github.io/ORBIT-Mamba-page/"]],
+    video: { src: "/media/projects/orbit-mamba/explainer.mp4", poster: "/media/projects/orbit-mamba/explainer-poster.webp" },
+    highlights: [
+      ["Technical contributions", [
+        "Differential Region–Boundary Modulation (D-RBM).",
+        "Weighted Adaptive Receptive Field Feature Pyramid Network (WARF-FPN).",
+        "Objective-specific temporal representation learning.",
+        "Training-only, encoder-directed boundary supervision.",
+      ]],
+      ["Key results", [
+        "Highest image-averaged boundary F1 among the evaluated methods on four remote-sensing benchmarks.",
+        "Systematic evaluation of 49 region–boundary temporal operator combinations.",
+        "Boundary F1 up 2.08 percentage points with encoder-directed rather than detached supervision.",
+        "85.14% object-level F1 on WHU-CD, with 40.9% lower mean absolute changed-area error than the best competing result.",
+        "No added inference overhead from the auxiliary boundary branch.",
+      ]],
+    ] },
   { id: 1, slug: "solarmamba", title: "SolarMamba", period: "Oct 2025–present", category: "Multimodal forecasting", area: "solar-forecasting", current: true, status: "ongoing", description: "Multimodal solar-irradiance nowcasting. Manuscript in preparation for Applied Energy.", details: "An ongoing MARC research project on short-term solar-irradiance nowcasting from sky imagery and weather observations. Public information is limited while the manuscript is in preparation.", tags: ["Forecasting", "Vision", "State-space models"], links: [["Code", "https://github.com/Oshadha345/SolarMamba"]] },
   // TODO(content): confirm title and one-line description for the vision-encoder project
   { id: 19, slug: "image-encoders", title: "Image Encoders", period: "Ongoing", category: "Vision systems", area: "vision-encoders", current: true, status: "ongoing", description: "Controlled implementations and experiments across CNN, Vision Transformer, and Mamba/SSM encoders.", details: "A controlled study of modern vision backbones, focused on feature extraction, architectural behavior, and computational trade-offs.", tags: ["CNN", "ViT", "Mamba", "PyTorch"], links: [["Code", "https://github.com/Oshadha345/Image-Encoders/"]] },
   { id: 2, slug: "bratsmamba", title: "BraTSMamba", period: "Dec 2025–Mar 2026", category: "Biomedical vision", area: null, description: "3D brain-tumor segmentation on BraTS 2021 for the BioFusion Biomedical Deep Learning Hackathon.", details: "I led the research team with equal contribution from D. Perera. The project studies a linear-complexity Mamba backbone for full-resolution multimodal MRI and BraTS 2021 Task 1 sub-region segmentation.", tags: ["3D segmentation", "MRI", "Mamba", "MONAI"], links: [["Code", "https://github.com/Oshadha345/BraTSMamba"], ["Report", "/media/projects/bratsmamba/report.pdf"]] },
-  { id: 20, slug: "patchflow-pdm", title: "PatchFlow-PdM", period: "Jan–May 2026", category: "Generative modelling", area: null, description: "Synthetic fault-data generation for the IEEE IES Generative AI Challenge 2026.", details: "Team Astra advanced through Milestone 3, and the manuscript was recommended for IRAI 2026. I led research formulation, training, methodology writing, and scientific figures.", tags: ["Predictive maintenance", "Generative models", "Research challenge"], links: [] },
+  { id: 20, slug: "flowmatch-pdm", title: "FlowMatch-PdM", period: "Jan–May 2026", category: "Generative modelling", area: null, description: "Synthetic fault-data generation for the IEEE IES Generative AI Challenge 2026.", details: "Team Astra advanced through Milestone 3, and the manuscript was recommended for IRAI 2026. I led research formulation, training, methodology writing, and scientific figures.", tags: ["Predictive maintenance", "Generative models", "Research challenge"], links: [] },
   { id: 3, slug: "cv-solar-irradiance", title: "CV Solar Irradiance", period: "Research study", category: "Computer vision", area: "solar-forecasting", description: "An all-sky-image irradiance forecasting pipeline linked to MARC and DLR work.", details: "The pipeline covers camera-metadata extraction, irradiance synchronization, classical and deep cloud segmentation, and short-horizon GHI, DNI, and DHI forecasting.", tags: ["Cloud segmentation", "OCR", "Solar forecasting", "OpenCV"], links: [["Code", "https://github.com/Oshadha345/CV_Solar_Irradiance"]] },
 ];
 export const researchProjects = researchProjectList;
@@ -227,7 +269,9 @@ export const otherProjects = [
 ];
 
 export const awards = [
-  { year: "2025/26", title: "ICPC Sri Lanka Regional Finals", result: "Top 15 team finish", top: true, evidence: [pdf("icpc-finalist", "placement", "2025/26 · Finalist")] },
+  { year: "2026/27", title: "ICPC Sri Lanka Onsite Regional Contest", result: "Qualified for the ICPC Asia West Regional Championship · 5th place (4th runner-up) among 60 onsite finalist teams", detail: "Team Nocturnals: Oshadha Samarakoon, Udana, Thinula Gunaratne · Mentor: Yasodha Vimukthi · 100+ teams in the online preliminary round", top: true, evidence: [image("icpc-sri-lanka-2026-certificate", "certificate", "Certificate", "placement", "2026/27 · 5th place certificate"), photos("icpc-sri-lanka-2026"), eventLink("Event page", "https://events.vtools.ieee.org/m/603485"), eventLink("Qualified teams", "https://icpc.ieee.lk/qualified-teams")] },
+  { year: "2026", title: "SLIITXtreme 5.0", result: "3rd place (2nd runner-up) · eight-hour inter-university contest · 40+ registered teams, 11 finalists", detail: "Team Nocturnals, University of Peradeniya: Oshadha Samarakoon, Udana, Thinula Gunaratne", top: true, evidence: [image("sliitxtreme-5-certificate", "certificate", "Certificate", "placement", "2026 · 3rd place certificate"), photos("sliitxtreme-5"), eventLink("Event page", "https://events.vtools.ieee.org/m/604852")] },
+  { year: "2025/26", title: "ICPC Sri Lanka Regional Finals", result: "Top 15 finish among the 30 teams selected from the preliminary round", top: true, evidence: [pdf("icpc-finalist", "placement", "2025/26 · Finalist")] },
   { year: "2024", title: "IEEEXtreme 18.0", result: "Global top 900 · Sri Lanka top 100", top: true, evidence: [pdf("ieeextreme-18-certificate", "participation", "2024 · Participation certificate"), photos("ieeextreme-18-bittopia")] },
   { year: "2025", title: "MoraXtreme 10.0", result: "Finalist among 150 teams · Team Nocturnals · elimination rank 11", top: true, evidence: [
     pdf("moraxtreme-10-certificate", "placement", "2025 · Finalist certificate"),

@@ -64,6 +64,7 @@ export default function App() {
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/reading" element={<Reading />} />
             <Route path="/reading/:slug" element={<ReadingDetail />} />
+            <Route path="/projects/patchflow-pdm" element={<Navigate replace to="/projects/flowmatch-pdm" />} />
             <Route path="/education" element={<Navigate replace to="/about#education" />} />
             <Route path="/achievements" element={<Navigate replace to="/about#honors" />} />
             <Route path="/blog" element={<Navigate replace to="/writing" />} />

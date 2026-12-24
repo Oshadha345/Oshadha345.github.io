@@ -229,6 +229,9 @@ main { display: block; min-height: 70vh; outline: none; }
 .paper-title a:hover { color: var(--blue); }
 .tldr { font-size: .98rem; }
 .tldr strong { font-family: var(--font-display); font-weight: 500; color: var(--ink); margin-right: .25rem; }
+.paper-results { margin: 0; padding-left: 1.1rem; display: grid; gap: .2rem; list-style: disc; font-size: .92rem; line-height: 1.5; color: var(--ink-2); }
+.paper-results li::marker { color: var(--ink-3); }
+.paper-note { font-size: .9rem; color: var(--ink-3); }
 .contribution { display: none; font-size: .9rem; color: var(--ink-3); }
 @media (min-width: 640px) { .contribution { display: block; } }
 .paper-tile .authors { font-size: .92rem; }
@@ -300,6 +303,7 @@ main { display: block; min-height: 70vh; outline: none; }
 @media (min-width: 900px) { .detail-layout { grid-template-columns: 1fr 280px; gap: 3rem; align-items: start; } }
 .detail-main { display: grid; gap: 1.5rem; }
 .detail-text { max-width: var(--measure); }
+.detail-highlights .kicker { margin-bottom: .6rem; }
 .detail-meta { border: 1px solid var(--line); border-radius: var(--radius-card); padding: 1.1rem 1.25rem; }
 @media (min-width: 900px) { .detail-meta { position: sticky; top: calc(var(--header-h) + 24px); } }
 .detail-meta dl { margin: 0; display: grid; gap: .3rem; }
@@ -354,6 +358,7 @@ main { display: block; min-height: 70vh; outline: none; }
 .award-year { font-family: var(--font-mono); font-size: .82rem; color: var(--ink-3); padding-top: .2rem; }
 .award-list strong { display: block; font-family: var(--font-display); font-weight: 500; color: var(--ink); }
 .award-list span { font-size: .95rem; }
+.award-list .award-detail { display: block; font-size: .88rem; color: var(--ink-3); }
 .more-awards { margin-top: 1.25rem; max-width: 880px; }
 .more-awards summary { cursor: pointer; font-family: var(--font-display); font-weight: 500; color: var(--blue); padding: .4rem 0; }
 .skill-rows { margin: 0; display: grid; gap: 1rem; max-width: 880px; }
@@ -394,6 +399,7 @@ main { display: block; min-height: 70vh; outline: none; }
 .mosaic-photo:hover::after { opacity: .1; }
 .mosaic-photo:focus-visible { outline-offset: -3px; }
 .mosaic-text { display: flex; flex-direction: column; justify-content: center; gap: .35rem; padding: 1rem 1.1rem; background: var(--surface); min-width: 0; overflow: hidden; }
+@media (min-width: 600px) and (max-width: 1023px) { .mosaic-text { padding: .6rem .8rem; gap: .2rem; } }
 .mosaic-text.align-right { text-align: right; align-items: flex-end; }
 .mosaic-text.align-center { text-align: center; align-items: center; }
 .mosaic-title { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 500; color: var(--blue); line-height: 1.2; }

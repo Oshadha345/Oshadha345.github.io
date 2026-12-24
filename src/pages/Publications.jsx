@@ -28,18 +28,19 @@ export default function Publications() {
   const options = [{ id: "all", label: "All" }, ...areas.filter((a) => a.id === area || publications.some((p) => p.area === a.id)).map((a) => ({ id: a.id, label: a.name }))];
   const visible = publications.filter((item) => area === "all" || item.area === area);
   const years = [...new Set(visible.map((item) => item.year))].sort((a, b) => b - a);
+  const drafts = manuscripts.filter((item) => area === "all" || item.area === area);
   const logos = venues.filter((venue) => hasMedia(venue.logo));
 
   return (
     <>
-      <SEO title="Publications" description="Peer-reviewed papers by Oshadha Samarakoon in visual state-space models, remote sensing, and multimodal forecasting." />
+      <SEO title="Publications" description="Conference papers and preprints by Oshadha Samarakoon in visual state-space models, remote sensing, and multimodal forecasting." />
       <div className="shell page">
         <PageHeader
           kicker="Research output"
           title="Publications"
           aside={logos.length > 0 && <VenueStrip logos={logos} />}
         >
-          Peer-reviewed papers in visual state-space models, remote sensing, and multimodal forecasting. <a href={profile.scholar} target="_blank" rel="noreferrer">Google Scholar</a>
+          Conference papers and preprints in visual state-space models, remote sensing, and multimodal forecasting. <a href={profile.scholar} target="_blank" rel="noreferrer">Google Scholar</a>
         </PageHeader>
 
         <FilterChips label="Filter by research area" options={options} value={area} onChange={setArea} />
@@ -57,9 +58,11 @@ export default function Publications() {
           </section>
         ))}
 
-        <Section title="Manuscripts in preparation" id="manuscripts">
-          <Manuscripts items={manuscripts.filter((item) => area === "all" || item.area === area)} />
-        </Section>
+        {drafts.length > 0 && (
+          <Section title="Manuscripts in preparation" id="manuscripts">
+            <Manuscripts items={drafts} />
+          </Section>
+        )}
       </div>
     </>
   );

@@ -1,6 +1,6 @@
 # ASSET-MAP
 
-Every file in `new_items/` (93) and every pre-existing file in `public/` (88) is listed once with a decision.
+Every file in `new_items/` (115) and every pre-existing file in `public/` (88) is listed once with a decision.
 Not deployed (repo root only). Optimized copies are WebP (long edge ≤ 1600 px, q80) unless noted.
 Gallery photos get a ≤ 900 px thumbnail (`NN-name.webp`) and a ≤ 1800 px lightbox version (`NN-name@2x.webp`).
 Posters get a single ≤ 2400 px version so the text stays readable in the lightbox (a deliberate exception to the 1800 px rule).
@@ -26,8 +26,37 @@ Decisions: **Place** (copied + optimized into `public/media/`), **Keep**, **Repl
 | publications/mercon26-solar-benchmark/cover.png (1536×1024) | Place | media/publications/mercon26-solar-benchmark/cover.webp | Publications tile + Home thumbnail |
 | publications/arxiv26-changet3/cover.png (1536×1024, generated cover) | Place | media/publications/arxiv26-changet3/cover.webp | Publications tile + lightbox for ChangeT³ (no teaser provided) |
 | (generated) arxiv26-changet3/citation.bib | Place | media/publications/arxiv26-changet3/citation.bib | ChangeT³ BibTeX dialog (text supplied by you, verbatim) |
+| publications/orbit-mamba/cover.png (1536×1024) | Place | media/publications/arxiv26-orbit-mamba/cover.webp + media/projects/orbit-mamba/cover.webp | Publications tile, Home thumbnail, project card and page |
+| publications/orbit-mamba/orbit-mamba-explainer.mp4 (1080p, 22 MB) | Place | media/projects/orbit-mamba/explainer.mp4 (720p, 6 MB) | ORBIT-Mamba project page, click-to-load |
+| publications/orbit-mamba/video-thumbnail.png (1920×1080) | Place | media/projects/orbit-mamba/explainer-poster.webp | Video poster frame |
+| (generated) arxiv26-orbit-mamba/citation.bib | Place | media/publications/arxiv26-orbit-mamba/citation.bib | BibTeX dialog, from the arXiv record |
 | publications/logo/igarss 2026.png (158×64, transparent) | Place | media/venues/igarss-2026.png (kept PNG, 9 KB) | Publications header venue row |
 | publications/logo/mecon-2026.png (2667×532, white artwork on transparent) | Place | media/venues/mercon-2026.png (128 px tall; white lettering recoloured to #3C4043 so it reads on white, crest unchanged) | Publications header venue row |
+
+### ICPC 26-27/ (album `icpc-sri-lanka-2026`, competition; added December 2026)
+| Source | Decision | Destination | Placement |
+|---|---|---|---|
+| ICPC 26-27/DSC_8536.jpg | Place | media/gallery/icpc-sri-lanka-2026/01-team-fifth-place | Album photo 1 |
+| ICPC 26-27/DSC08900.jpg | Place | media/gallery/icpc-sri-lanka-2026/02-award-presentation | Album photo 2 |
+| ICPC 26-27/DSC_8112.jpg | Place | media/gallery/icpc-sri-lanka-2026/03-contest | Album photo 3 |
+| ICPC 26-27/IMG-20261219-WA0009.jpg | Place | media/gallery/icpc-sri-lanka-2026/04-announcement | Album photo 4 |
+| ICPC 26-27/DSC_8529.jpg | Place | media/gallery/icpc-sri-lanka-2026/05-all-participants | Album photo 5 |
+| ICPC 26-27/DSC_8538.jpg | Place | media/gallery/icpc-sri-lanka-2026/06-two-peradeniya-teams | Album photo 6 |
+| ICPC 26-27/DSC_8542.jpg | Place | media/gallery/icpc-sri-lanka-2026/07-fourth-and-fifth-place | Album photo 7 |
+| ICPC 26-27/certificate.jpg | Place | media/evidence/icpc-sri-lanka-2026-certificate.webp | About → Honors chip + archive; album "Certificate →" |
+
+### Slittxtreme 5.0/ (album `sliitxtreme-5`, competition; added December 2026)
+| Source | Decision | Destination | Placement |
+|---|---|---|---|
+| Slittxtreme 5.0/DSC01772.jpg | Place | media/gallery/sliitxtreme-5/01-award | Album photo 1 |
+| Slittxtreme 5.0/DSC01851.jpg | Place | media/gallery/sliitxtreme-5/02-team-second-runner-up | Album photo 2 |
+| Slittxtreme 5.0/DSC01699.jpg | Place | media/gallery/sliitxtreme-5/03-contest | Album photo 3 |
+| Slittxtreme 5.0/IMG-20261219-WA0011.jpg | Place | media/gallery/sliitxtreme-5/04-announcement | Album photo 4 |
+| Slittxtreme 5.0/DSC01846.jpg | Place | media/gallery/sliitxtreme-5/05-on-stage | Album photo 5 |
+| Slittxtreme 5.0/DSC01527.jpg | Place | media/gallery/sliitxtreme-5/06-coding | Album photo 6 |
+| Slittxtreme 5.0/DSC01475.jpg | Place | media/gallery/sliitxtreme-5/07-discussion | Album photo 7 |
+| Slittxtreme 5.0/DSC01809-Enhanced-NR.jpg | Place | media/gallery/sliitxtreme-5/08-finalists | Album photo 8 |
+| Slittxtreme 5.0/certificate.jpg | Place | media/evidence/sliitxtreme-5-certificate.webp | About → Honors chip + archive; album "Certificate →" |
 
 ### gallery/igarss 2026/ (album `igarss-2026`, conference)
 | Source | Decision | Destination | Placement |
@@ -246,7 +275,7 @@ plugin in `vite.config.js`. `public/evidence/**` is deployed, so every old `/evi
 - `teaser.png` for ChangeT³ (`arxiv26-changet3`): a real paper figure (Fig. 1 or Fig. 2) for the lightbox.
 - `teaser.png` (a real figure from the paper) for all three papers; tiles use the generated covers.
 - `poster.pdf` and `slides.pdf` for all three papers.
-- Project covers for SolarMamba, ORBIT-Mamba, PatchFlow-PdM and Li-Fi File Sharing; these render text-only.
+- Project covers for SolarMamba, FlowMatch-PdM and Li-Fi File Sharing; these render text-only.
 - Writing covers for both articles.
-- Photos for ICPC, CodeArena, MoraXtreme 10.0 (only certificates or graphics exist).
+- Photos for ICPC 2025/26, CodeArena, MoraXtreme 10.0 (only certificates or graphics exist).
 - MARC lab photos.
