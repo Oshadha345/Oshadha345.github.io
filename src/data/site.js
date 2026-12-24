@@ -67,7 +67,7 @@ export const publications = [
     area: "remote-sensing",
     status: "preprint",
     featured: true,
-    venue: "arXiv preprint",
+    venue: "arXiv preprint · Under review at IEEE TGRS",
     venueFull: "arXiv preprint arXiv:2612.32018, December 2026",
     title: "ORBIT-Mamba: Objective-Specific Temporal Representations and Training-Only Boundary Supervision for Remote Sensing Change Detection",
     authors: "D. Perera, T. Firdous, O. Samarakoon, R. Godaliyadda, V. Herath, P. Ekanayake",
@@ -78,7 +78,7 @@ export const publications = [
       "No added inference overhead from the auxiliary boundary branch.",
     ],
     contribution: "Conceptualization, methodology, software, data curation, investigation, validation, formal analysis, writing (original draft, review & editing), and visualization.",
-    note: "Submitted to IEEE TGRS and under review. Code and model weights are coming soon.",
+    note: "Code and model weights are coming soon.",
     links: [["Paper", "https://arxiv.org/abs/2612.32018"], ["Project", "https://oshadha345.github.io/ORBIT-Mamba-page/"], ["Video", "/projects/orbit-mamba"]],
   },
   {
@@ -184,7 +184,7 @@ export const news = [
 ];
 
 export const experience = [
-  { period: "Aug 2025–present", title: "Undergraduate Researcher", place: "Multidisciplinary AI Research Centre (MARC), University of Peradeniya", supervisor: "Supervisor: Prof. Roshan Godaliyadda", description: "Visual state-space models, remote-sensing segmentation and change detection, and multimodal solar-irradiance forecasting. I lead architecture design, training, and experiments for SolarMamba, contribute to the ORBIT-Mamba team, led by Dineth Perera, and have co-authored three published IEEE conference papers, one as first author, and two arXiv preprints." },
+  { period: "Aug 2025–present", title: "Undergraduate Researcher", place: "Multidisciplinary AI Research Centre (MARC), University of Peradeniya", supervisor: "Supervisor: Prof. Roshan Godaliyadda", description: "Visual state-space models, remote-sensing segmentation and change detection, and multimodal solar-irradiance forecasting. I lead architecture design, training, and experiments for SolarMamba, contributed to the ORBIT-Mamba team, led by Dineth Perera, and have co-authored three published IEEE conference papers, one as first author, and two arXiv preprints." },
   { period: "Oct 2022–Mar 2023", title: "Volunteer Assistant Researcher", place: "National Institute of Fundamental Studies (NIFS)", supervisor: "Supervisor: Prof. G. R. A. Kumara", description: "Studied supercapacitor performance using activated carbon through device fabrication, analysis in Origin, and literature review.", album: "nifs-research-volunteer" },
 ];
 
@@ -219,7 +219,7 @@ export const education = {
 };
 
 const researchProjectList = [
-  { id: 23, slug: "orbit-mamba", title: "ORBIT-Mamba", period: "Mar 2026–present", category: "Remote sensing", area: "remote-sensing", current: true, status: "ongoing", description: "A team project on remote-sensing change detection, led by Dineth Perera. I contribute as a co-author, including the visual design; the arXiv preprint is under review at IEEE TGRS.", details: "ORBIT-Mamba is a binary change-detection framework from MARC, led by Dineth Perera. We worked on it as a team, and my contributions include designing the visuals. It builds separate temporal representations for region recognition and boundary localization on a shared visual state-space encoder. Training-only structural supervision improves the encoder, and the auxiliary boundary branch is not kept at inference. Code and model weights are coming soon.", tags: ["Remote sensing", "Change detection", "State-space models", "Boundary localization"], links: [["Paper", "https://arxiv.org/abs/2612.32018"], ["Project page", "https://oshadha345.github.io/ORBIT-Mamba-page/"]],
+  { id: 23, slug: "orbit-mamba", title: "ORBIT-Mamba", period: "Mar–Dec 2026", category: "Remote sensing", area: "remote-sensing", current: true, status: "Under review · IEEE TGRS", description: "A team project on remote-sensing change detection, led by Dineth Perera. I contributed as a co-author, including the visual design; the arXiv preprint is under review at IEEE TGRS.", details: "ORBIT-Mamba is a binary change-detection framework from MARC, led by Dineth Perera. We worked on it as a team, and my contributions include designing the visuals. It builds separate temporal representations for region recognition and boundary localization on a shared visual state-space encoder. Training-only structural supervision improves the encoder, and the auxiliary boundary branch is not kept at inference. Code and model weights are coming soon.", tags: ["Remote sensing", "Change detection", "State-space models", "Boundary localization"], links: [["Paper", "https://arxiv.org/abs/2612.32018"], ["Project page", "https://oshadha345.github.io/ORBIT-Mamba-page/"]],
     video: { src: "/media/projects/orbit-mamba/explainer.mp4", poster: "/media/projects/orbit-mamba/explainer-poster.webp" },
     highlights: [
       ["Technical contributions", [

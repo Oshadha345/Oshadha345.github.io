@@ -116,7 +116,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section number="03" title="Ongoing research" subtitle="One active project in each research area." id="ongoing" action={<MoreLink to="/projects">All projects</MoreLink>}>
+        <Section number="03" title="Recent research" subtitle="One project in each research area." id="ongoing" action={<MoreLink to="/projects">All projects</MoreLink>}>
           <div className="ongoing-grid">{ongoing.map((item) => <OngoingCard key={item.slug} item={item} />)}</div>
         </Section>
 
